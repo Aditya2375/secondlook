@@ -32,7 +32,7 @@ Open `index.html`, or serve the folder:
 
 ## Tests
 
-    node test/parse.test.js
+    node parse.test.js
 
 ## Licence
 
