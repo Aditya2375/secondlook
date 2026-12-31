@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look - read a health insurance denial</title>
+<meta name="description" content="Paste a health insurance denial letter and see what the codes mean, when the appeal closes, what to ask for, and a letter you can send.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Second Look</h1>
+  <p class="lede">Paste a denial letter. See what they said, when your appeal closes, and what to ask for.</p>
+</header>
+
+<main>
+  <section class="pane input-pane">
+    <label for="letter">The denial letter</label>
+    <textarea id="letter" spellcheck="false" placeholder="Paste the whole letter here. The text under the table matters as much as the codes."></textarea>
+    <div class="row">
+      <button id="explain" class="primary">Read it</button>
+      <button id="sample" class="quiet">Use a sample letter</button>
+      <button id="clear" class="quiet">Clear</button>
+    </div>
+    <p class="note">Nothing leaves this page. There is no server, no account and no upload.</p>
+  </section>
+
+  <section class="pane output-pane" id="output" aria-live="polite">
+    <div class="empty" id="empty">
+      <p>What you get:</p>
+      <ul>
+        <li>each denial code in plain words</li>
+        <li>the appeal date, counted from your own letter</li>
+        <li>the list of things to ask for</li>
+        <li>an appeal letter you can edit, copy or download</li>
+      </ul>
+    </div>
+
+    <div id="results" hidden>
+      <h2>What the codes mean</h2>
+      <ul id="codes" class="codes"></ul>
+
+      <h2>Your appeal window</h2>
+      <p id="deadline" class="deadline"></p>
+
+      <h2>Ask for this</h2>
+      <ol id="checklist" class="checklist"></ol>
+
+      <h2>Your appeal letter</h2>
+      <p class="note">Fill in your name and address. Everything else comes from the letter you pasted.</p>
+      <div class="row">
+        <input id="yourname" placeholder="Your name">
+        <input id="youraddress" placeholder="Your address">
+      </div>
+      <textarea id="letterout" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="rebuild" class="quiet">Rebuild letter</button>
+        <button id="copy" class="primary">Copy letter</button>
+        <button id="download" class="quiet">Download as text</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Second Look is a reading aid. It does not give legal or medical advice, and the plan's own letter and plan documents are what count. Code meanings follow the standard claim adjustment reason code list.</p>
+</footer>
+
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
